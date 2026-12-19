@@ -45,7 +45,7 @@ pub struct Inner {
     block_dag_monitor_service: Arc<BlockDagMonitorService>,
 }
 
-/// Runtime is a core component of the Kaspa NG application responsible for
+/// Runtime is a core component of the DNCoin NG application responsible for
 /// running application services and communication between these services
 /// and the application UI.
 #[derive(Clone)]

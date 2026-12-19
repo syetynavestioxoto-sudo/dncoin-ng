@@ -37,7 +37,7 @@ impl<'context> Processor<'context> {
 
                     let address = match network_type {
                         NetworkType::Testnet => Address::try_from("kaspatest:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhqrxplya").unwrap(),
-                        NetworkType::Mainnet => Address::try_from("kaspa:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkx9awp4e").unwrap(),
+                        NetworkType::Mainnet => Address::try_from("dnc:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq0pxdw5kr").unwrap(),
                         _ => panic!("Unsupported network"),
                     };
 
@@ -192,7 +192,7 @@ async fn calculate_fee_rate(network_type : NetworkType, account_id : AccountId, 
 
     let address = match network_type {
         NetworkType::Testnet => Address::try_from("kaspatest:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhqrxplya").unwrap(),
-        NetworkType::Mainnet => Address::try_from("kaspa:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkx9awp4e").unwrap(),
+        NetworkType::Mainnet => Address::try_from("dnc:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq0pxdw5kr").unwrap(),
         _ => panic!("Unsupported network"),
     };
 

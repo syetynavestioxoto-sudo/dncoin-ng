@@ -117,7 +117,7 @@ impl KaspaService {
         let service_events = Channel::unbounded();
 
         if !settings.initialized {
-            log_warn!("KaspaService::new(): Settings are not initialized");
+            log_warn!("DNCoinService::new(): Settings are not initialized");
         }
 
         Self {
@@ -138,16 +138,16 @@ impl KaspaService {
     pub async fn apply_node_settings(&self, node_settings: &NodeSettings) -> Result<()> {
         match KaspadServiceEvents::from_node_settings(node_settings, None) {
             Ok(event) => {
-                // log_trace!("KaspaService::new(): emitting startup event: {:?}", event);
+                // log_trace!("DNCoinService::new(): emitting startup event: {:?}", event);
                 self.service_events
                     .sender
                     .try_send(event)
                     .unwrap_or_else(|err| {
-                        log_error!("KaspadService error: {}", err);
+                        log_error!("DNCoindService error: {}", err);
                     });
             }
             Err(err) => {
-                log_error!("KaspadServiceEvents::try_from() error: {}", err);
+                log_error!("DNCoindServiceEvents::try_from() error: {}", err);
             }
         }
         Ok(())
@@ -413,11 +413,11 @@ impl KaspaService {
                     .sender
                     .try_send(event)
                     .unwrap_or_else(|err| {
-                        println!("KaspadService error: {}", err);
+                        println!("DNCoindService error: {}", err);
                     });
             }
             Err(err) => {
-                println!("KaspadServiceEvents::try_from() error: {}", err);
+                println!("DNCoindServiceEvents::try_from() error: {}", err);
             }
         }
     }
@@ -523,7 +523,7 @@ impl KaspaService {
                 };
 
                 let rpc = Self::create_rpc_client(&rpc_config, network)
-                    .expect("Kaspad Service - unable to create wRPC client");
+                    .expect("DNCoind Service - unable to create wRPC client");
                 self.start_all_services(Some(rpc), network).await?;
                 self.connect_rpc_client().await?;
 
@@ -546,7 +546,7 @@ impl KaspaService {
                 };
 
                 let rpc = Self::create_rpc_client(&rpc_config, network)
-                    .expect("Kaspad Service - unable to create wRPC client");
+                    .expect("DNCoind Service - unable to create wRPC client");
                 self.start_all_services(Some(rpc), network).await?;
                 self.connect_rpc_client().await?;
 
@@ -574,7 +574,7 @@ impl KaspaService {
                 };
 
                 let rpc = Self::create_rpc_client(&rpc_config, network)
-                    .expect("Kaspad Service - unable to create wRPC client");
+                    .expect("DNCoind Service - unable to create wRPC client");
                 self.start_all_services(Some(rpc), network).await?;
                 self.connect_rpc_client().await?;
 
@@ -598,7 +598,7 @@ impl KaspaService {
                     self.handle_network_change(network).await?;
 
                     let rpc = Self::create_rpc_client(&rpc_config, network)
-                        .expect("Kaspad Service - unable to create wRPC client");
+                        .expect("DNCoind Service - unable to create wRPC client");
                     self.start_all_services(Some(rpc), network).await?;
                     self.connect_rpc_client().await?;
                 }

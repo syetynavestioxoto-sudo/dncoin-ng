@@ -487,7 +487,7 @@ impl eframe::App for Core {
 impl Core {
     fn render_frame(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
-        window_frame(self.window_frame, ui, "Kaspa NG", |ui| {
+        window_frame(self.window_frame, ui, "DNCoin NG", |ui| {
             if !self.settings.initialized {
                 egui::CentralPanel::default().show_inside(ui, |ui| {
                     self.modules
@@ -819,7 +819,7 @@ impl Core {
                         network_id: _,
                         metrics,
                     } => {
-                        // log_info!("Kaspa NG - received metrics event {metrics:?}");
+                        // log_info!("DNCoin NG - received metrics event {metrics:?}");
 
                         match metrics {
                             MetricsUpdate::WalletMetrics {

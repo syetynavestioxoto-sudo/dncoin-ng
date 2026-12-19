@@ -75,10 +75,10 @@ impl KaspadNodeKind {
     pub fn describe(&self) -> &str {
         match self {
             KaspadNodeKind::Disable => i18n("Disables node connectivity (Offline Mode)."),
-            KaspadNodeKind::Remote => i18n("Connects to a Remote Rusty Kaspa Node via wRPC."),
+            KaspadNodeKind::Remote => i18n("Connects to a Remote Rusty DNCoin Node via wRPC."),
             #[cfg(not(target_arch = "wasm32"))]
             KaspadNodeKind::IntegratedInProc => i18n(
-                "The node runs as a part of the Kaspa-NG application process. This reduces communication overhead (experimental).",
+                "The node runs as a part of the DNCoin-NG application process. This reduces communication overhead (experimental).",
             ),
             #[cfg(not(target_arch = "wasm32"))]
             KaspadNodeKind::IntegratedAsDaemon => {
@@ -86,7 +86,7 @@ impl KaspadNodeKind {
             }
             #[cfg(not(target_arch = "wasm32"))]
             KaspadNodeKind::IntegratedAsPassiveSync => i18n(
-                "The node synchronizes in the background while Kaspa-NG is connected to a public node. Once the node is synchronized, you can switch to the 'Integrated Daemon' mode.",
+                "The node synchronizes in the background while DNCoin-NG is connected to a public node. Once the node is synchronized, you can switch to the 'Integrated Daemon' mode.",
             ),
             #[cfg(not(target_arch = "wasm32"))]
             KaspadNodeKind::ExternalAsDaemon => i18n(
@@ -169,7 +169,7 @@ impl Default for RpcConfig {
                 let url = "127.0.0.1";
             } else {
                 use workflow_dom::utils::*;
-                let url = window().location().hostname().expect("KaspadNodeKind: Unable to get hostname");
+                let url = window().location().hostname().expect("DNCoindNodeKind: Unable to get hostname");
             }
         }
         RpcConfig::Wrpc {
@@ -300,7 +300,7 @@ impl std::fmt::Display for NodeMemoryScale {
 impl NodeMemoryScale {
     pub fn describe(&self) -> &str {
         match self {
-            NodeMemoryScale::Default => i18n("Managed by the Rusty Kaspa daemon"),
+            NodeMemoryScale::Default => i18n("Managed by the Rusty DNCoin daemon"),
             NodeMemoryScale::Conservative => i18n("Use 50%-75% of available system memory"),
             NodeMemoryScale::Performance => i18n("Use all available system memory"),
         }

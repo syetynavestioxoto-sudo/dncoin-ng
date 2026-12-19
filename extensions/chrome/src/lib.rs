@@ -34,7 +34,7 @@ pub async fn kaspa_ng_background() {
 
     server.start().await;
 
-    log_info!("Kaspa NG {} (background)", kaspa_ng_core::app::VERSION);
+    log_info!("DNCoin NG {} (background)", kaspa_ng_core::app::VERSION);
 }
 
 #[wasm_bindgen]

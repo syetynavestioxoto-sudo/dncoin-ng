@@ -140,14 +140,14 @@ impl Network {
 
     pub fn describe(&self) -> &str {
         match self {
-            Network::Mainnet => i18n("Main Kaspa network"),
-            Network::Testnet10 => i18n("10 BPS test network"),
+            Network::Mainnet => i18n("Main DNCoin network"),
+            Network::Testnet10 => i18n("DNCoin test network (1 BPS)"),
         }
     }
 
     pub fn tps(&self) -> u64 {
         let params = Params::from(*self);
-        params.block_mass_limits().after().reference() / BASIC_TRANSACTION_MASS * params.bps()
+        params.block_mass_limits.compute / BASIC_TRANSACTION_MASS * params.bps()
     }
 }
 

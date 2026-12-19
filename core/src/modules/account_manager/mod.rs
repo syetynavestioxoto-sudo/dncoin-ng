@@ -401,7 +401,7 @@ impl AccountManager {
                                             .color(theme_color().icon_color_default)
                                     );
                                     ui.add_space(8.);                                    
-                                    ui.label(i18n("You are currently not connected to the Kaspa node."));
+                                    ui.label(i18n("You are currently not connected to the DNCoin node."));
                                     ui.add_space(16.);                                    
                                 } else if !core.state().is_synced() {
                                     ui.label(
@@ -410,7 +410,7 @@ impl AccountManager {
                                             .color(theme_color().icon_color_default)
                                     );
                                     ui.add_space(8.);
-                                    ui.label(i18n("The node is currently syncing with the Kaspa p2p network. Account balances may be out of date."));
+                                    ui.label(i18n("The node is currently syncing with the DNCoin p2p network. Account balances may be out of date."));
                                     ui.add_space(16.);
                                 }
 

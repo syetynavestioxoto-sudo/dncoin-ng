@@ -6,7 +6,7 @@ use tokio::process::Command;
 use workflow_core::prelude::DuplexChannel;
 
 /// Termination method with which to terminate the kaspad process.
-/// This should remain Sigkill until Kaspad learns to terminate
+/// This should remain Sigkill until DNCoind learns to terminate
 /// rapidly during it's sync process.
 #[derive(Default, Debug, Clone, Eq, PartialEq)]
 enum TerminationMethod {

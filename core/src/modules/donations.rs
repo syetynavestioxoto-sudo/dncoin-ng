@@ -8,7 +8,7 @@ pub struct Donations {
 
 impl Donations {
 
-    pub const ADDRESS_KASPA_NG_FUND: &'static str = "kaspa:qq2efzv0j7vt9gz9gfq44e6ggemjvvcuewhzqpm4ekf4fs5smruvs3c8ur9rp";
+    pub const ADDRESS_KASPA_NG_FUND: &'static str = "dnc:<your-address>";
 
     pub fn new(_runtime: Runtime) -> Self {
         Self { 
@@ -74,7 +74,7 @@ impl ModuleT for Donations {
         let back = Rc::new(RefCell::new(false));
 
         Panel::new(self)
-            .with_caption("Supporting Kaspa NG")
+            .with_caption("Supporting DNCoin NG")
             .with_back_enabled(core.has_stack(), |_|{
                 *back.borrow_mut() = true;
             })
@@ -84,7 +84,7 @@ impl ModuleT for Donations {
                 
                 ui.add_space(8.);                                    
 
-                ui.label(i18n("The Kaspa NG software represents an ongoing effort focused on building a state-of-the-art software platform dedicated to the Kaspa BlockDAG cryptocurrency network. Ideological at its core, this software prioritizes security, privacy, performance, and decentralization."));
+                ui.label(i18n("The DNCoin NG software represents an ongoing effort focused on building a state-of-the-art software platform dedicated to the DNCoin BlockDAG cryptocurrency network. Ideological at its core, this software prioritizes security, privacy, performance, and decentralization."));
                 ui.label(" ");
                 ui.label(i18n("Because of its focus on security and performance, this software is entirely developed in Rust, demanding significantly more time and effort compared to other traditional modern web-driven software."));
                 ui.label(" ");

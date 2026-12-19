@@ -30,15 +30,15 @@ impl Welcome {
 
         let mut error = None;
 
-        ui.heading(i18n("Welcome to Kaspa NG"));
+        ui.heading(i18n("Welcome to DNCoin NG"));
         ui.add_space(16.0);
-        ui.label(i18n("Please configure your Kaspa NG settings"));
+        ui.label(i18n("Please configure your DNCoin NG settings"));
         ui.add_space(16.0);
 
         CollapsingHeader::new(i18n("Settings"))
             .default_open(true)
             .show(ui, |ui| {
-                CollapsingHeader::new(i18n("Kaspa Network"))
+                CollapsingHeader::new(i18n("DNCoin Network"))
                     .default_open(true)
                     .show(ui, |ui| {
 
@@ -57,18 +57,18 @@ impl Welcome {
                             }
                         });
                 
-                CollapsingHeader::new(i18n("Kaspa p2p Node & Connection"))
+                CollapsingHeader::new(i18n("DNCoin p2p Node & Connection"))
                     .default_open(true)
                     .show(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
-                            // KaspadNodeKind::iter().for_each(|node| {
+                            // DNCoindNodeKind::iter().for_each(|node| {
                             [
                                 KaspadNodeKind::Disable,
                                 KaspadNodeKind::Remote,
                                 #[cfg(not(target_arch = "wasm32"))]
                                 KaspadNodeKind::IntegratedAsDaemon,
-                                // KaspadNodeKind::ExternalAsDaemon,
-                                // KaspadNodeKind::IntegratedInProc,
+                                // DNCoindNodeKind::ExternalAsDaemon,
+                                // DNCoindNodeKind::IntegratedInProc,
                             ].iter().for_each(|node_kind| {
                                 ui.radio_value(&mut self.settings.node.node_kind, *node_kind, node_kind.to_string()).on_hover_text_at_pointer(node_kind.describe());
                             });
@@ -178,9 +178,9 @@ impl Welcome {
         
         ui.vertical_centered(|ui| {
             ui.add_space(32.0);
-            // ui.colored_label(theme_color().alert_color, "Please note - this is a beta release - Kaspa NG is still in early development and is not yet ready for production use.");
+            // ui.colored_label(theme_color().alert_color, "Please note - this is a beta release - DNCoin NG is still in early development and is not yet ready for production use.");
             // ui.add_space(32.0);
-            ui.label(format!("Kaspa NG v{}  •  Rusty Kaspa v{}", env!("CARGO_PKG_VERSION"), kaspa_wallet_core::version()));
+            ui.label(format!("DNCoin NG v{}  •  Rusty DNCoin v{}", env!("CARGO_PKG_VERSION"), kaspa_wallet_core::version()));
             ui.hyperlink_to(
                 "https://kaspa.org",
                 "https://kaspa.org",
@@ -197,9 +197,9 @@ impl Welcome {
         let mut proceed = false;
 
         Panel::new(self)
-            .with_caption(i18n("Welcome to Kaspa NG"))
+            .with_caption(i18n("Welcome to DNCoin NG"))
             .with_header(|_this, ui| {
-                ui.label(i18n("Please select Kaspa network"));
+                ui.label(i18n("Please select DNCoin network"));
             })
             .with_body(|this, ui| {
                 Network::iter().for_each(|network| {
@@ -223,7 +223,7 @@ impl Welcome {
                 // ui.add_space(32.0);
                 // ui.colored_label(theme_color().alert_color, RichText::new("β").size(64.0));
                 // ui.add_space(8.0);
-                // ui.colored_label(theme_color().alert_color, "Please note - this is a beta release - Kaspa NG is still in early development and is not yet ready for production use.");
+                // ui.colored_label(theme_color().alert_color, "Please note - this is a beta release - DNCoin NG is still in early development and is not yet ready for production use.");
             })
             .render(ui);        
 

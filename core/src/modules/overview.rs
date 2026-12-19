@@ -91,7 +91,7 @@ impl Overview {
             "".to_string()
         };
 
-        CollapsingHeader::new(format!("{}{}",i18n("Kaspa p2p Node"), node_info))
+        CollapsingHeader::new(format!("{}{}",i18n("DNCoin p2p Node"), node_info))
             .default_open(true)
             .show(ui, |ui| {
 
@@ -179,13 +179,13 @@ impl Overview {
                         }
 
                 #[cfg(not(target_arch = "wasm32"))]
-                CollapsingHeader::new(i18n("Kaspa NG"))
+                CollapsingHeader::new(i18n("DNCoin NG"))
                     .default_open(true)
                     .show(ui, |ui| {
                         use egui_phosphor::light::CLOUD;
 
                         ui.hyperlink_to_tab(
-                            format!("• {CLOUD} {}",i18n("Kaspa NG online")),
+                            format!("• {CLOUD} {}",i18n("DNCoin NG online")),
                             "https://kaspa-ng.org"
                         );
                     });
@@ -273,15 +273,15 @@ impl Overview {
                         use egui_phosphor::light::{DISCORD_LOGO,GITHUB_LOGO};
 
                         ui.hyperlink_to_tab(
-                            format!("• {}",i18n("Kaspa NG on GitHub")),
+                            format!("• {}",i18n("DNCoin NG on GitHub")),
                             "https://github.com/aspectron/kaspa-ng"
                         );
                         ui.hyperlink_to_tab(
-                            format!("• {}",i18n("Rusty Kaspa on GitHub")),
+                            format!("• {}",i18n("Rusty DNCoin on GitHub")),
                             "https://github.com/kaspanet/rusty-kaspa",
                         );
                         ui.hyperlink_to_tab(
-                            format!("• {}",i18n("Kaspa Integration Guide")),
+                            format!("• {}",i18n("DNCoin Integration Guide")),
                             "https://kaspa.aspectron.org",
                         );
                         ui.hyperlink_to_tab(
@@ -344,8 +344,8 @@ impl Overview {
                 CollapsingHeader::new(i18n("Build"))
                     .default_open(true)
                     .show(ui, |ui| {
-                        ui.add(Label::new(format!("Kaspa NG v{}-{} + Rusty Kaspa {}", env!("CARGO_PKG_VERSION"),crate::app::GIT_DESCRIBE, kaspa_version())));
-                        // if ui.add(Label::new(format!("Kaspa NG v{}-{} + Rusty Kaspa v{}", env!("CARGO_PKG_VERSION"),crate::app::GIT_DESCRIBE, kaspa_wallet_core::version())).sense(Sense::click())).clicked() {
+                        ui.add(Label::new(format!("DNCoin NG v{}-{} + Rusty DNCoin {}", env!("CARGO_PKG_VERSION"),crate::app::GIT_DESCRIBE, kaspa_version())));
+                        // if ui.add(Label::new(format!("DNCoin NG v{}-{} + Rusty DNCoin v{}", env!("CARGO_PKG_VERSION"),crate::app::GIT_DESCRIBE, kaspa_wallet_core::version())).sense(Sense::click())).clicked() {
                         //     core.select::<modules::Changelog>();
                         // }
                         // ui.label(format!("Timestamp: {}", crate::app::BUILD_TIMESTAMP));
@@ -370,12 +370,12 @@ impl Overview {
                     .default_open(false)
                     .show(ui, |ui| {
                         ui.vertical(|ui|{
-                            ui.label("Rusty Kaspa");
-                            ui.label("Copyright (c) 2024 Kaspa Developers");
+                            ui.label("Rusty DNCoin");
+                            ui.label("Copyright (c) 2024 DNCoin Developers");
                             ui.label("License: ISC");
                             ui.hyperlink_url_to_tab("https://github.com/kaspanet/rusty-kaspa");
                             ui.label("");
-                            ui.label("Kaspa NG");
+                            ui.label("DNCoin NG");
                             ui.label("Copyright (c) 2024 ASPECTRON");
                             ui.label("License: MIT (RESTRICTED)");
                             ui.hyperlink_url_to_tab("https://github.com/aspectron/kaspa-ng");
@@ -406,7 +406,7 @@ impl Overview {
                     CollapsingHeader::new(i18n("Donations"))
                         .default_open(true)
                         .show(ui, |ui| {
-                            if ui.link(i18n("Please support Kaspa NG development")).clicked() {
+                            if ui.link(i18n("Please support DNCoin NG development")).clicked() {
                                 core.select::<modules::Donations>();
                             }
                         });

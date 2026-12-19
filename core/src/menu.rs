@@ -285,7 +285,7 @@ impl<'core> Menu<'core> {
                         }
 
                         if self.core.device().single_pane() {
-                            ui.menu_button("Kaspa NG", |ui| {
+                            ui.menu_button("DNCoin NG", |ui| {
                                 self.render_desktop_menu(ui);
                             });
                         } else {

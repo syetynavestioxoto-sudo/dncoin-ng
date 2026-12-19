@@ -106,8 +106,8 @@ cfg_if! {
                     .about(format!("kaspa-ng v{VERSION}-{GIT_DESCRIBE} (rusty-kaspa {})", kaspa_version()))
                     .arg(arg!(--version "Display software version"))
                     .arg(arg!(--disable "Disable node services when starting"))
-                    .arg(arg!(--daemon "Run as Rusty Kaspa p2p daemon"))
-                    .arg(arg!(--cli "Run as Rusty Kaspa Cli Wallet"))
+                    .arg(arg!(--daemon "Run as Rusty DNCoin p2p daemon"))
+                    .arg(arg!(--cli "Run as Rusty DNCoin Cli Wallet"))
                     .arg(
                         Arg::new("reset-settings")
                         .long("reset-settings")
@@ -258,7 +258,7 @@ cfg_if! {
 
                     let mut viewport = egui::ViewportBuilder::default()
                         .with_resizable(true)
-                        .with_title(i18n("Kaspa NG"))
+                        .with_title(i18n("DNCoin NG"))
                         .with_min_inner_size([400.0,320.0])
                         .with_inner_size([1000.0,600.0])
                         .with_icon(svg_to_icon_data(
@@ -286,7 +286,7 @@ cfg_if! {
                     // let application_events = ApplicationEventsChannel::unbounded();
 
                     eframe::run_native(
-                        "Kaspa NG",
+                        "DNCoin NG",
                         native_options,
                         Box::new(move |cc| {
                             let runtime = runtime::Runtime::new(&cc.egui_ctx, &settings, wallet_api, application_events, None);
@@ -350,7 +350,7 @@ cfg_if! {
                 .try_init()?;
 
             use workflow_log::*;
-            log_info!("Welcome to Kaspa NG! Have a great day!");
+            log_info!("Welcome to DNCoin NG! Have a great day!");
 
             if let Some(element) = document().get_element_by_id("loading") {
                 element.remove();
